@@ -1,6 +1,19 @@
 # Awesome VPN
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
+<p align="center">
+  <img src="docs/assets/logo.svg" alt="Awesome VPN logo" width="200"/>
+</p>
+
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+
+<p align="center">
+  <a href="https://github.com/lgg/awesome-vpn/commits/master">
+    <img src="https://img.shields.io/github/last-commit/lgg/awesome-vpn" alt="Last Commit"/>
+  </a>
+  <a href="CONTRIBUTING.md">
+    <img src="https://img.shields.io/badge/PRs-welcome-brightgreen" alt="PRs Welcome"/>
+  </a>
+</p>
 
 > A curated collection of VPN and proxy clients, servers, management panels, subscription tools, censorship circumvention, DPI bypass, DNS, routing, diagnostics, guides, and communities.
 
