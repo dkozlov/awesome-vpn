@@ -4,9 +4,10 @@
   <img src="docs/assets/logo.svg" alt="Awesome VPN logo" width="200"/>
 </p>
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-
 <p align="center">
+  <a href="https://awesome.re">
+    <img src="https://awesome.re/badge.svg" alt="Awesome"/>
+  </a>
   <a href="https://github.com/lgg/awesome-vpn/commits/master">
     <img src="https://img.shields.io/github/last-commit/lgg/awesome-vpn" alt="Last Commit"/>
   </a>
