@@ -114,6 +114,34 @@ Test unexpected tunnel failure only in a controlled environment with sensitive a
 
 References: [ipify API](https://www.ipify.org/), [Microsoft NetTCPIP](https://learn.microsoft.com/en-us/powershell/module/nettcpip/), [Microsoft DNS Client](https://learn.microsoft.com/en-us/powershell/module/dnsclient/), [NetworkManager nmcli](https://networkmanager.dev/docs/api/latest/nmcli.html), [systemd resolvectl](https://www.freedesktop.org/software/systemd/man/latest/resolvectl.html), and the installed macOS manuals (`man scutil`, `man netstat`).
 
+## Inspect VPN and Clash-compatible proxy routes on macOS
+
+The standalone [Kilobat CLI](https://github.com/seifip/kilobat-cli) (GPL-3.0-only, macOS 14+; source build requires Swift 6 / Xcode 16+ for Homebrew) provides VPN-specific diagnostic commands. The following commands were reviewed in [source tag v0.50.1](https://github.com/seifip/kilobat-cli/tree/v0.50.1):
+
+```bash
+kilobat proxy --json
+kilobat proxy routes --json
+kilobat proxy test --json
+kilobat vpn --json
+```
+
+- `proxy` inspects system proxy settings and known running proxy clients, including live mode/TUN state when the API is accessible.
+- `proxy routes` uses the Clash-compatible controller's connections and process metadata (or local port correlation via `lsof`) to attribute observed connections to applications, destinations, matching rules and proxy chains. Attribution can be incomplete, and connections outside the controller's view are not covered. It is not a universal Xray or VPN routing inspector.
+- `proxy test` asks the controller to measure selected nodes against an external HTTP test endpoint; it does not prove that all application traffic takes that path.
+- `vpn` compares local VPN/default-route, DNS and IPv6 state and flags possible conflicts. These are diagnostic heuristics, not proof of leak-free operation. Some app-backed status, including live kill-switch state, requires the separate desktop app; the CLI alone does not enforce that protection.
+
+**Controller security:** the CLI reads supported clients' local controller configuration, including the API secret when present, and makes HTTP requests with that secret in the Authorization header. Use only a trusted controller bound to loopback; do not expose the controller or transmit its secret over an untrusted network. Do not pass real secrets in shared command lines or logs. Review output locally before sharing it with an agent or another person; it can contain private destinations, routes and process information.
+
+For an explicitly requested active leak check:
+
+```bash
+kilobat vpn leaks --json
+```
+
+This test contacts third parties (bash.ws, Cloudflare, public Google/Cloudflare STUN servers and, conditionally, api6.ipify.org). It deliberately tries UDP on physical interfaces as well as the normal route, so those services may see your non-VPN public IP. Run only if that disclosure is acceptable. The reviewed implementation skips active testing when its route classifier does not identify a full VPN; split tunnels and browser-specific WebRTC/DoH traffic are not comprehensively covered. Treat incomplete checks and unreachable test services as unknown, not as evidence of safety.
+
+These VPN diagnostic commands do not require purchasing the separate proprietary GUI. The review was targeted and static; the CLI and its companion app have not been independently runtime-tested or certified here.
+
 ## TUN connects but DNS fails
 
 A recurring failure mode in some desktop clients: packets to an IP address work inside the TUN, but domain lookups time out.

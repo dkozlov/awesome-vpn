@@ -420,6 +420,7 @@ Rule formats are **not automatically interchangeable**: `geoip.dat`, `geosite.da
 - **[DPYProxy](https://github.com/UPB-SysSec/DPYProxy)** [OSS] — Research proxy for testing DPI/DNS censorship evasion mechanisms, including automatic DNS circumvention experiments.
 - **[SonicDPI](https://github.com/by-sonic/sonicdpi)** — Rust-based cross-platform DPI-bypass experiment; applicability and independent security review unverified.
 - **[Geneva](https://github.com/Kkevsterrr/geneva)** [OSS] — Academic censorship-evasion strategy exploration using generated packet-manipulation strategies; research-grade, not a plug-and-play VPN.
+- **[Kilobat CLI](https://github.com/seifip/kilobat-cli)** [OSS] — macOS 14+ VPN/proxy diagnostics: Clash-compatible API connection-to-app/rule/node attribution, selected-node latency, TUN/DNS/IPv6 checks and active leak probes. GPL-3.0-only CLI; use a trusted loopback controller, and note that leak tests can reveal the direct IP to third-party services. Not a VPN client.
 - **[xray-knife](https://github.com/lilendian0x00/xray-knife)** [OSS] — CLI diagnostics and utilities for Xray/sing-box connections; use only on authorized endpoints.
 - **[xray-checker](https://github.com/kutovoys/xray-checker)** [OSS] — Prometheus exporter for checking Xray proxy availability, latency and operational health.
 - **[OONI Probe](https://github.com/ooni/probe)** [OSS] — Internet censorship measurement client.
