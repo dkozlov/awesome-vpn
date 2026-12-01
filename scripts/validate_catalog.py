@@ -70,7 +70,57 @@ def validate() -> int:
     readme_path = ROOT / "README.md"
     if readme_path.exists():
         readme = readme_path.read_text(encoding="utf-8")
-        if not readme.startswith("# Awesome VPN\n"):
+        if not re.search(r'^<h1 align="center">Awesome VPN</h1>
+            problems.append("README.md: expected top-level title")
+        section = ""
+        entries = []
+        for line in readme.splitlines():
+            if line.startswith("## "):
+                section = line[3:]
+            found = GITHUB_ENTRY.match(line)
+            if found:
+                entries.append((section, found.group(1).split("#")[0].rstrip("/").lower()))
+        entry_count = len(entries)
+        count = Counter(entries)
+        dup = [f"{sect}: {url}" for (sect, url), n in count.items() if n > 1]
+        if dup:
+            problems.extend(f"Duplicate GitHub entry in same section: {x}" for x in dup)
+        cross = Counter(url for _, url in entries)
+        repeated_across = [url for url, n in cross.items() if n > 1]
+        if repeated_across:
+            warnings.append(f"{len(repeated_across)} projects intentionally appear in multiple topical sections")
+
+    # Check that platform matrix entries remain valid Markdown table rows.
+    clients_path = ROOT / "CLIENTS.md"
+    if clients_path.is_file():
+        client_rows = 0
+        for line_no, line in enumerate(clients_path.read_text(encoding="utf-8").splitlines(), 1):
+            if line.startswith("| **"):
+                client_rows += 1
+                if len(line.split("|")) != 6:
+                    problems.append(f"CLIENTS.md:{line_no}: expected four table columns")
+                if "](" not in line:
+                    problems.append(f"CLIENTS.md:{line_no}: missing project link")
+        if client_rows < 10:
+            problems.append(f"CLIENTS.md: suspiciously short directory ({client_rows} rows)")
+    else:
+        problems.append("CLIENTS.md: required client catalog missing")
+
+    print(f"Catalog check: {len(MARKDOWN)} Markdown files; {total_links} Markdown links; {entry_count} GitHub list entries")
+    for notice in warnings:
+        print(f"[WARN] {notice}")
+    for problem in problems:
+        print(f"[FAIL] {problem}")
+    if problems:
+        print(f"FAIL: {len(problems)} catalog integrity error(s)")
+        return 1
+    print("PASS: local links, fragment anchors and per-section duplicate checks")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(validate())
+, readme, re.MULTILINE):
             problems.append("README.md: expected top-level title")
         section = ""
         entries = []
