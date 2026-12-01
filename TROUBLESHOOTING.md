@@ -42,6 +42,78 @@ curl -Iv --connect-timeout 10 https://example.com
 
 Commands above gather local evidence. They are not proof that a route, proxy or DNS server is safe or private. Before packet capture, check that you have authorization and remove private information from any shared logs.
 
+## Compare public IP, routes and DNS before and during a VPN session
+
+Run the same checks on the same network with the VPN disconnected, connected, and after a normal disconnect. Record the client mode (TUN, system proxy or split tunnel) and the intended route for each tested application. Use only harmless test requests; the public-IP service necessarily sees the requesting exit IP. Do not share real IP addresses, connection names, private DNS domains or unredacted output.
+
+### Public IPv4 and IPv6
+
+**Linux / macOS**
+
+```bash
+curl -4 --max-time 10 https://api.ipify.org
+curl -6 --max-time 10 https://api6.ipify.org
+```
+
+**Windows PowerShell**
+
+```powershell
+curl.exe -4 --max-time 10 https://api.ipify.org
+curl.exe -6 --max-time 10 https://api6.ipify.org
+```
+
+These show the public address observed for each HTTP request, not the route of every application. Check the browser and each relevant application separately. Explicit proxies, proxy environment variables, browser extensions and split routing can produce different results; with a proxy, `-4`/`-6` do not by themselves establish the address family of every hop. An IPv6 error is not proof of leak prevention.
+
+### Inspect local routes and resolver settings
+
+**Windows PowerShell**
+
+```powershell
+Get-NetIPConfiguration
+Get-NetRoute -AddressFamily IPv4
+Get-NetRoute -AddressFamily IPv6
+Get-DnsClientServerAddress
+```
+
+**Linux**
+
+```bash
+ip -4 route
+ip -6 route
+ip rule
+ip -6 rule
+nmcli -f NAME,TYPE,DEVICE connection show --active
+resolvectl status
+```
+
+Use `nmcli` only on NetworkManager systems and `resolvectl` only when systemd-resolved is in use. Skip unavailable tools. The `ip` commands require iproute2; policy routing and additional tables may need further inspection.
+
+**macOS**
+
+```bash
+netstat -rn -f inet
+netstat -rn -f inet6
+scutil --dns
+scutil --proxy
+```
+
+These commands inspect local configuration without changing it. Resolver lists do not establish which server actually handled a particular DNS query or how that traffic was routed; applications may use their own encrypted DNS. Route tables alone do not account for every proxy, packet filter or application-specific routing policy.
+
+### Interpret the observations
+
+| Observation | Possible explanation / next check |
+| --- | --- |
+| IPv4 changes; IPv6 remains at its baseline | Possible IPv6 leak or intended split routing; compare with the client's policy. |
+| IPv4 changes; IPv6 request fails | IPv6 unavailable, blocked or unsupported; investigate the failure separately. |
+| Browser exit changes; terminal exit does not | Browser proxy, environment differences or application-specific routing. |
+| VPN reports connected; public IP is unchanged | DIRECT rule, same public exit, application bypass or routing failure; verify the expected path. |
+| Exit changes; configured DNS servers remain the same | Intentional DNS policy or possible DNS leak; observe actual DNS traffic using authorized tests. |
+| Traffic resumes after an unexpected tunnel failure | Possible missing or ineffective kill switch if fail-closed routing was intended. Normal disconnect is not a crash test. |
+
+Test unexpected tunnel failure only in a controlled environment with sensitive applications stopped and harmless traffic. Compare the observed behavior with the intended kill-switch policy; do not disable safeguards just to obtain a result.
+
+References: [ipify API](https://www.ipify.org/), [Microsoft NetTCPIP](https://learn.microsoft.com/en-us/powershell/module/nettcpip/), [Microsoft DNS Client](https://learn.microsoft.com/en-us/powershell/module/dnsclient/), [NetworkManager nmcli](https://networkmanager.dev/docs/api/latest/nmcli.html), [systemd resolvectl](https://www.freedesktop.org/software/systemd/man/latest/resolvectl.html), and the installed macOS manuals (`man scutil`, `man netstat`).
+
 ## TUN connects but DNS fails
 
 A recurring failure mode in some desktop clients: packets to an IP address work inside the TUN, but domain lookups time out.
