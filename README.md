@@ -73,6 +73,7 @@ Windows, macOS and Linux availability varies by release; verify the build for yo
 - **[v2RayTun](https://github.com/LXST-CODE/v2RayTun)** [Closed] — Windows/macOS/Linux builds in a multi-platform Xray client distribution; download tracks differ by OS.
 - **[WINGS V DeX](https://github.com/WINGS-N/WINGSV_DeX)** [OSS] — Linux/Windows companion for WINGS V, supporting Xray and VK TURN transports.
 - **[SkipIt](https://github.com/getskipit/skipit)** [OSS] — Windows desktop client using Xray-core and sing-box; verify current OS builds and release maturity.
+- **[Waarp](https://github.com/INNVoices/waarp)** [OSS] [Preview] — Windows 10/11 x64 client for per-process, service and domain routing through saved VPN/proxy profiles or direct paths; unsigned builds, no independent firewall kill switch. Optional public nodes are untrusted third parties, not a recommended VPN service.
 - **[KEQDIS (keqdroid)](https://github.com/Lemonochka/keqdroid)** [OSS] — Flutter-based Windows/Linux/Android proxy client with Xray/mihomo cores, subscriptions and per-app routing; verify exact OS package/core feature support.
 - **[Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev)** [OSS] — Desktop GUI based on mihomo.
 - **[FlClash](https://github.com/chen08209/FlClash)** [OSS] — Cross-platform Clash Meta client.
@@ -123,6 +124,7 @@ Windows, macOS and Linux availability varies by release; verify the build for yo
 - **[v2RayTun](https://github.com/LXST-CODE/v2RayTun)** [Closed] — Cross-platform Xray/AmneziaWG client for Android/TV, Apple and desktop; official GitHub lists platform-specific releases but is not full application source.
 - **[Clash Meta for Android](https://github.com/MetaCubeX/ClashMetaForAndroid)** [OSS] — Android rule-based tunneling client.
 - **[Mihomet](https://github.com/mihomet/mihomet)** [OSS] [Experimental] — Android 8+ client with patched mihomo, non-root VPN and optional root TProxy; converts supported Xray/Happ subscriptions to mihomo. **Entirely AI-generated code per upstream; no independent security audit.**
+- **[Waarp for Android](https://github.com/INNVoices/waarp)** [OSS] [Preview] — Android 10+ client with sing-box-lx-based libbox and per-app/domain routes; debug-signed APKs, optional untrusted public nodes. Prefer personal profiles.
 - **[Exclave](https://github.com/ExclaveNetwork/Exclave)** [OSS] — Android proxy client.
 - **[Hiddify](https://github.com/hiddify/hiddify-app)** [OSS] — Cross-platform client with sing-box-related protocols and subscriptions.
 - **[Karing](https://github.com/KaringX/karing)** [OSS] — Cross-platform routing/proxy utility.

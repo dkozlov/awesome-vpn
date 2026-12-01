@@ -32,6 +32,7 @@
 | **Satelite Proxy** | Xray, sing-box, mihomo | [Upstream](https://github.com/zn0wii/satelite-proxy) | Newer desktop client; verify individual core versions |
 | **KEQDIS** | Xray, mihomo | [Source and official release builds](https://github.com/Lemonochka/keqdroid/releases) | GPL-3.0; Windows x64/Linux desktops, separate Android APK; verify bundled-core feature set |
 | **Netch** | Mixed proxies | [Upstream](https://github.com/netchx/netch) | GPL-3.0; Windows-specific; version-dependent mode support |
+| **Waarp (Windows)** | sing-box-lx 1.14.2-lx.11 | [Source](https://github.com/INNVoices/waarp) · [1.0.0 preview](https://github.com/INNVoices/waarp/releases/tag/preview-2026-11-22-r2) | Apache-2.0 application code; Windows 10/11 x64, unsigned portable EXE; elevated tunnel; no independent firewall kill switch. |
 | **Clash Nyanpasu** | mihomo | [Upstream](https://github.com/libnyanpasu/clash-nyanpasu) | GPL-3.0; desktop |
 | **Sparkle** | mihomo | [Upstream](https://github.com/xishang0128/sparkle) | GPL-3.0; work in progress |
 | **ClashX.Meta** | Clash Meta | [Upstream](https://github.com/MetaCubeX/ClashX.Meta) | AGPL-3.0; macOS menu bar |
@@ -63,6 +64,7 @@
 | **NoDPI4Android** | Local DPI workaround | [Source and APK releases](https://github.com/GVCoder09/NoDPI4Android/releases) | GPL-3.0; last observed APK v2.0-beta; **not a generic proxy subscription/VPN exit** |
 | **Clash Meta for Android** | mihomo | [Upstream](https://github.com/MetaCubeX/ClashMetaForAndroid) | OSS; Clash config family |
 | **Mihomet** | mihomo (patched core) | [Source](https://github.com/mihomet/mihomet) · [APK releases](https://github.com/mihomet/mihomet/releases) | GPL-3.0; Android 8+; GitHub APKs; optional root TProxy; selected Xray/Happ formats converted to mihomo. Entirely AI-generated code per upstream; no independent security audit. |
+| **Waarp (Android)** | libbox / sing-box-lx 1.14.4-lx.35-waarp.2 | [Source](https://github.com/INNVoices/waarp) · [1.0.0 preview APKs](https://github.com/INNVoices/waarp/releases/tag/preview-2026-11-22-r2) | GPL-3.0-or-later application code; Android 10+, ARM64/ARM32/x86_64; debug-signed separate package, not an upgrade for r5 or production signing identities. |
 | **Clash Mi** | mihomo | [Upstream](https://github.com/KaringX/clashmi) | GPL-3.0; Flutter, Android & iOS among other systems |
 | **FlClash** | mihomo | [Upstream](https://github.com/chen08209/FlClash) | OSS; Android/TV distribution |
 | **FlClashX** | mihomo | [Upstream](https://github.com/pluralplay/FlClashX) | GPL-3.0; Remnawave-related fork, Android/TV |
