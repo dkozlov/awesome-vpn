@@ -52,6 +52,7 @@
 | **Qeli Android (beta)** | Dedicated Qeli protocol | [Upstream](https://github.com/litvinovtd/qeli) | Experimental; incompatible with VLESS/Reality subscription import |
 | **L×Box (LxBox)** | sing-box-lx | [Upstream](https://github.com/Leadaxe/LxBox) | GPL-3.0; Android-only; multi-protocol single VpnService, including XHTTP/AWG/WARP |
 | **Rethink DNS + Firewall** | DNS, firewall, WireGuard | [Upstream](https://github.com/celzero/rethink-app) | Apache-2.0; Android firewall/proxifier, not native generic Xray subscriptions |
+| **Mobile SSH** | SSH VPN, WireGuard, Shadowsocks, OpenVPN | [Google Play](https://play.google.com/store/apps/details?id=io.github.mobile_ssh) · [Documentation](https://mobile-ssh.github.io/docs/port-forwarding/#vpn-routing-on-android) | Closed; Android 8+; user-supplied server/profile, not a hosted VPN subscription |
 | **v2rayNG** | Xray, V2Fly | [Upstream](https://github.com/2dust/v2rayNG) | GPL-3.0; Android client; official GitHub releases |
 | **v2RayTun** | Xray, AmneziaWG | [Upstream](https://github.com/LXST-CODE/v2RayTun) | Closed; Android/Android TV packages; GitHub and Google Play |
 | **INCY** | Xray | [Upstream](https://github.com/INCY-DEV/incy-platforms) | Closed; Google Play and signed APK; Android release tags separate |

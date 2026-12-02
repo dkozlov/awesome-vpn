@@ -128,6 +128,7 @@ Windows, macOS and Linux availability varies by release; verify the build for yo
 
 - **[L×Box (LxBox)](https://github.com/Leadaxe/LxBox)** [OSS] — Android sing-box-lx client combining VLESS/REALITY/XHTTP, AmneziaWG, WARP and Tailscale in one VPN interface; feature claims are version-specific.
 - **[Rethink DNS + Firewall](https://github.com/celzero/rethink-app)** [OSS] — Android firewall, encrypted DNS, connection tracking and WireGuard upstream routing; not a generic Xray subscription client.
+- **[Mobile SSH](https://mobile-ssh.github.io/)** [Closed] — Android SSH terminal with [SSH VPN, WireGuard, Shadowsocks and OpenVPN clients](https://mobile-ssh.github.io/docs/port-forwarding/#vpn-routing-on-android) for user-configured endpoints.
 - **[v2rayNG](https://github.com/2dust/v2rayNG)** [OSS] — Widely used Android Xray/V2Ray client.
 - **[sing-box for Android (SFA)](https://github.com/SagerNet/sing-box-for-android)** [OSS] — Android GUI for sing-box.
 - **[NekoBox for Android](https://github.com/MatsuriDayo/NekoBoxForAndroid)** [OSS] — Advanced sing-box-based Android client; check release recency.
